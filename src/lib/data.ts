@@ -522,7 +522,11 @@ export const getCollectionsData = unstable_cache(async (lang: string, type: 'lit
               let openPath: string = '';
 
               if (file.endsWith('.link') || file.endsWith('.lnk')) {
-                openPath = fs.readFileSync(filePathOnDisk, 'utf-8');
+                try {
+                  openPath = fs.readFileSync(filePathOnDisk, 'utf-8');
+                } catch {
+                  openPath = '';
+                }
               } else if (file.endsWith('py') || file.endsWith('python')) {
                 openPath= `https://faranaiki.id/project/script?type=python&source=/documents/${type}/${folder}/${sub}/${file}`;
               } else {
