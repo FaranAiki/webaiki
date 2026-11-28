@@ -518,7 +518,7 @@ export const getCollectionsData = unstable_cache(async (lang: string, type: 'lit
             for (const file of files) {
               const filePathOnDisk = path.join(subPath, file);
               if (fs.statSync(filePathOnDisk).isDirectory()) continue;
-              const fileName = path.parse(file).name;
+              const fileName = file;
               let openPath: string = '';
 
               if (file.endsWith('.link') || file.endsWith('.lnk')) {
